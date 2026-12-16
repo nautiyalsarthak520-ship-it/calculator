@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta name="description" content="Thoughtful everyday finds, delivered with care. Shop the SarthCart edit." />
+    <title>SarthCart — Good finds, made simple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="announcement">A little something extra: free delivery on orders over ₹1,499</div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="SarthCart home"><span class="brand-mark">s</span><span>sarth<span class="brand-light">cart</span><small>GOOD FINDS, MADE SIMPLE</small></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#shop">Shop all</a><a href="#shop" data-nav-category="Home">Home & living</a><a href="#shop" data-nav-category="Accessories">Accessories</a><a href="#shop" data-nav-category="Wellness">Wellness</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" aria-label="Search products" title="Search">⌕</button>
+        <button class="icon-button cart-trigger" aria-label="Open shopping bag" title="Shopping bag"><span class="bag-icon">♧</span><span class="cart-count" id="cart-count">0</span></button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> A MORE THOUGHTFUL EVERYDAY</span>
+          <h1>Good things,<br /><em>come around.</em></h1>
+          <p>Little upgrades for the everyday. Thoughtfully picked, easy to love, and always a joy to unbox.</p>
+          <a class="button button-dark" href="#shop">Explore the edit <span>↗</span></a>
+          <div class="hero-note"><span class="note-stars">★★★★★</span><span>Loved by 12,000+ happy homes</span></div>
+        </div>
+        <div class="hero-art" aria-label="A thoughtfully styled home interior">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85" alt="Warm, sunlit living room with curated home decor" />
+          <div class="hero-sticker"><span>THE LITTLE<br />THINGS</span><b>✳</b><span>MAKE A<br />LOVELY DAY</span></div>
+          <div class="hero-caption">A softer start to every day <span>— SarthCart edit no. 04</span></div>
+        </div>
+        <div class="hero-deco" aria-hidden="true">✳</div>
+      </section>
+      <section class="trust-strip" aria-label="Shopping benefits">
+        <div><span class="trust-icon">✳</span><span><b>Thoughtfully picked</b><small>Everyday things, done better</small></span></div>
+        <div><span class="trust-icon">♡</span><span><b>Easy, happy shopping</b><small>A little joy in every order</small></span></div>
+        <div><span class="trust-icon">↗</span><span><b>Delivery, on us</b><small>On orders above ₹1,499</small></span></div>
+      </section>
+      <section class="shop-section" id="shop">
+        <div class="section-heading">
+          <div><span class="eyebrow">THE GOOD STUFF</span><h2>Find your <em>everyday.</em></h2></div>
+          <p>Useful, beautiful, and just a little bit special.<br />Meet the things we can't stop talking about.</p>
+        </div>
+        <div class="shop-tools">
+          <div class="category-tabs" id="category-tabs" aria-label="Filter by category"></div>
+          <div class="shop-controls">
+            <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Find something lovely" aria-label="Search products" /></label>
+            <label class="sort-label"><span>Sort:</span><select id="sort-select" aria-label="Sort products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
+          </div>
+        </div>
+        <div class="results-line" id="results-line" aria-live="polite"></div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>No lovely things found</h3><p>Try a different search or category.</p><button class="text-button" id="clear-filters">Clear filters ↗</button></div>
+      </section>
+      <section class="newsletter">
+        <div class="newsletter-flower" aria-hidden="true">✳</div>
+        <div><span class="eyebrow">A NOTE FROM US</span><h2>Good things in your inbox.</h2><p>New finds, little rituals, and the occasional treat. No noise, promise.</p></div>
+        <form id="newsletter-form" class="newsletter-form"><label class="sr-only" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" placeholder="Your email address" required /><button class="button button-dark" type="submit">Count me in <span>↗</span></button><span class="newsletter-message" id="newsletter-message" aria-live="polite"></span></form>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">s</span><span>sarth<span class="brand-light">cart</span><small>GOOD FINDS, MADE SIMPLE</small></span></a><p>A little more joy in the everyday.</p><span>© 2025 SarthCart. Made with care.</span></footer>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+      <div class="drawer-header"><div><span class="eyebrow">YOUR GOOD FINDS</span><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button class="close-button" id="close-cart" aria-label="Close shopping bag">×</button></div>
+      <div class="shipping-progress"><p id="shipping-message">You're ₹1,499 away from free delivery</p><div class="progress-track"><span id="shipping-progress-bar"></span></div></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span>♡</span><h3>Your bag's feeling light</h3><p>Find a little something to make your day.</p><button class="text-button" id="continue-shopping">Explore the edit ↗</button></div>
+      <div class="cart-footer" id="cart-footer"><div class="subtotal-row"><span>Subtotal</span><b id="cart-subtotal">₹0</b></div><p>Taxes included. Delivery calculated at checkout.</p><button class="button button-dark checkout-button" id="checkout-button">Continue to checkout <span>→</span></button><div class="secure-note">♡ &nbsp; A safe, happy checkout</div></div>
+    </aside>
+    <dialog class="checkout-dialog" id="checkout-dialog">
+      <button class="close-button dialog-close" id="close-checkout" aria-label="Close checkout">×</button>
+      <div class="checkout-content">
+        <span class="eyebrow">ALMOST YOURS</span><h2>Let's get it <em>to you.</em></h2>
+        <div class="checkout-summary"><span id="checkout-item-summary">Your order</span><b id="checkout-total">₹0</b></div>
+        <form id="checkout-form">
+          <label>Full name<input name="name" autocomplete="name" placeholder="Your name" required minlength="2" /></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+          <label>Delivery address<textarea name="address" autocomplete="street-address" placeholder="House, street, city, PIN code" required minlength="8"></textarea></label>
+          <label>Payment method<select name="payment"><option>Pay on delivery</option><option>UPI (demo)</option><option>Card (demo)</option></select></label>
+          <button class="button button-dark checkout-button" type="submit">Place demo order <span>→</span></button>
+          <p class="demo-note">Demo checkout — no payment will be collected.</p>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="success-dialog" id="success-dialog">
+      <div class="success-content"><span class="success-mark">✓</span><span class="eyebrow">ORDER RECEIVED</span><h2>A lovely choice.</h2><p id="success-message">Your demo order is all set. Thanks for shopping with SarthCart.</p><button class="button button-dark" id="finish-order">Back to the good stuff <span>↗</span></button></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
